@@ -890,22 +890,30 @@ class _DiscordMessageTile extends StatelessWidget {
                               color: context.accentPrimary,
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              "${post.activeReplyCount} ${post.activeReplyCount == 1 ? 'reply' : 'replies'}",
-                              style: TextStyle(
-                                color: context.accentPrimary,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: 'Inter',
+                            Flexible(
+                              child: Text(
+                                "${post.activeReplyCount} ${post.activeReplyCount == 1 ? 'reply' : 'replies'}",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: context.accentPrimary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: 'Inter',
+                                ),
                               ),
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              "View in chat",
-                              style: TextStyle(
-                                color: context.textSecondary,
-                                fontSize: 11,
-                                fontFamily: 'Inter',
+                            Flexible(
+                              child: Text(
+                                "View in chat",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: context.textSecondary,
+                                  fontSize: 11,
+                                  fontFamily: 'Inter',
+                                ),
                               ),
                             ),
                             const SizedBox(width: 2),

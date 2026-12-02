@@ -20,7 +20,7 @@ class DiscordNetworkViewToggle extends StatelessWidget {
     final bool isMessages = mode == NetworkViewMode.messages;
 
     return Container(
-      height: 32,
+      constraints: const BoxConstraints(minHeight: 32),
       padding: const EdgeInsets.all(2.5),
       decoration: BoxDecoration(
         color: context.surfacePrimary,

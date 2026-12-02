@@ -734,35 +734,57 @@ class _UserProfileModalState extends State<UserProfileModal> {
                     color: context.accentSecondary,
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    "Network: ",
-                    style: TextStyle(
-                      color: context.textMuted,
-                      fontSize: 12,
+                  Expanded(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          "Network: ",
+                          style: TextStyle(
+                            color: context.textMuted,
+                            fontSize: 12,
+                          ),
+                        ),
+                        Flexible(
+                          child: Text(
+                            networkName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: context.accentSecondary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Text(
-                    networkName,
-                    style: TextStyle(
-                      color: context.accentSecondary,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    "$scopeVouches under $networkName",
-                    style: TextStyle(
-                      color: context.textSecondary,
-                      fontSize: 12,
-                    ),
-                  ),
-                  Text(
-                    " • Total: $totalVouches",
-                    style: TextStyle(
-                      color: context.textMuted,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: RichText(
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: "$scopeVouches under $networkName",
+                            style: TextStyle(
+                              color: context.textSecondary,
+                              fontSize: 12,
+                            ),
+                          ),
+                          TextSpan(
+                            text: " • Total: $totalVouches",
+                            style: TextStyle(
+                              color: context.textMuted,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -788,16 +810,20 @@ class _UserProfileModalState extends State<UserProfileModal> {
                         color: context.accentPrimary,
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        "VOUCHES UNDER ${networkName.toUpperCase()} ($scopeVouches)",
-                        style: TextStyle(
-                          color: context.textSecondary,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 0.8,
+                      Expanded(
+                        child: Text(
+                          "VOUCHES UNDER ${networkName.toUpperCase()} ($scopeVouches)",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: context.textSecondary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.8,
+                          ),
                         ),
                       ),
-                      const Spacer(),
+                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
@@ -957,39 +983,45 @@ class _UserProfileModalState extends State<UserProfileModal> {
                             if (vouch.relationshipType != null && vouch.relationshipType!.isNotEmpty) ...[
                               Row(
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.08),
-                                      border: Border.all(
-                                        color: Colors.white.withValues(alpha: 0.12),
-                                        width: 0.6,
+                                  Flexible(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.08),
+                                        border: Border.all(
+                                          color: Colors.white.withValues(alpha: 0.12),
+                                          width: 0.6,
+                                        ),
+                                        borderRadius: BorderRadius.circular(6),
                                       ),
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        const Icon(
-                                          Icons.verified_rounded,
-                                          size: 10,
-                                          color: Colors.white,
-                                        ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          vouch.relationshipType!,
-                                          style: const TextStyle(
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(
+                                            Icons.verified_rounded,
+                                            size: 10,
                                             color: Colors.white,
-                                            fontSize: 10.5,
-                                            fontWeight: FontWeight.bold,
                                           ),
-                                        ),
-                                      ],
+                                          const SizedBox(width: 4),
+                                          Flexible(
+                                            child: Text(
+                                              vouch.relationshipType!,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 10.5,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                   if (vouch.contextTag != null && vouch.contextTag!.isNotEmpty) ...[
                                     const SizedBox(width: 6),
-                                    Expanded(
+                                    Flexible(
                                       child: Text(
                                         vouch.contextTag!,
                                         style: TextStyle(

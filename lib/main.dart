@@ -1845,7 +1845,7 @@ class MyApp extends StatelessWidget {
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.dark,
         builder: (context, child) {
-          return Stack(
+          final content = Stack(
             children: [
               Positioned.fill(
                 child: Container(
@@ -1854,6 +1854,11 @@ class MyApp extends StatelessWidget {
               ),
               if (child != null) Positioned.fill(child: child),
             ],
+          );
+          return MediaQuery.withClampedTextScaling(
+            minScaleFactor: 0.85,
+            maxScaleFactor: 1.25,
+            child: content,
           );
         },
         onGenerateRoute: (settings) {

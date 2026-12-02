@@ -46,9 +46,10 @@ class NetworkGuideSheet extends StatelessWidget {
         top: 14,
         bottom: 24 + MediaQuery.of(context).padding.bottom,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Drag handle
           Center(
@@ -166,6 +167,7 @@ class NetworkGuideSheet extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

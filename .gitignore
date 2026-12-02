@@ -48,3 +48,4 @@ app.*.map.json
 lib/Config/supabase_config.dart
 /circle-e21b6-firebase-adminsdk-fbsvc-c020813e82.json
 lib/firebase_options.dart
+*.hprof
